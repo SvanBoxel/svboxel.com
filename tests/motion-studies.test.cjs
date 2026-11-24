@@ -8,8 +8,8 @@ test('distinct studies evolve while retaining stable geometry and bounded coordi
   const signatures = new Set();
   for(const name of studies.names) {
     const initial = studies.frame(name,0);
-    signatures.add(initial.paths[0].d);
-    assert.notEqual(studies.frame(name,2).paths[0].d,initial.paths[0].d,`${name} should evolve`);
+    signatures.add(initial.paths.map(p=>p.d).join("|"));
+    assert.notDeepEqual(studies.frame(name,2).paths.map(p=>p.d),initial.paths.map(p=>p.d),`${name} should evolve`);
     for(const time of [0,2,30,120,600]) {
       const frame = studies.frame(name,time);
       assert.equal(frame.paths.length,initial.paths.length);

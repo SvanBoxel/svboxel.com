@@ -70,6 +70,11 @@ body .content.water-light {
 }
 .ambient-art { pointer-events: none; }
 .ambient-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Let the wider water plane dissolve at the edges, clear of the timeline. */
+.water-light .ambient-art svg {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
 .contours { fill: none; stroke: var(--line); }
 .water-light .contours path:first-child { fill: var(--sun); stroke: none; }
 .water-light .contours path:nth-child(n+2):nth-child(-n+24) { stroke: var(--paper); stroke-width: 1.6; }

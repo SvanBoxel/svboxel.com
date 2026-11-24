@@ -165,7 +165,30 @@
     return { paths, points: [] };
   }
 
-  const studies = { fold:t=>fabric(t,false), weave:t=>fabric(t,true), interference, contours, relief, confluence, refraction };
+  function tide(t) {
+    // Keep the banded sun from refraction, opening its narrow reflection into
+    // a water plane. Three directional wave trains displace both coordinates;
+    // depth and edge envelopes keep the horizon and margins still.
+    const paths = refraction(t).paths.slice(0, 24);
+    const waves = [[.018, .94, .34, 4], [.029, -.54, .84, 2.1], [.043, .78, -.62, 1.1]];
+    for (let i = 0; i < 28; i++) {
+      const depth = i / 27;
+      paths.push(strand(sample(120, u => {
+        const x = 40 + 440 * u;
+        const envelope = Math.sin(Math.PI * u) ** 2 * depth ** .65;
+        let dx = 0, dy = 0;
+        for (const [k, vx, vy, amplitude] of waves) {
+          const phase = k * (vx * (x - 260) + vy * depth * 260) - Math.sqrt(9.81 * k) * .65 * t;
+          dx += vx * amplitude * Math.cos(phase) * .65;
+          dy += amplitude * Math.sin(phase);
+        }
+        return { x: x + envelope * dx, y: 332 + 128 * depth ** 1.25 + envelope * dy };
+      }), .5 * (1 - depth * .72), i % 6 === 0));
+    }
+    return { paths, points: [] };
+  }
+
+  const studies = { fold:t=>fabric(t,false), weave:t=>fabric(t,true), interference, contours, relief, confluence, refraction, tide };
   const api = { names:Object.keys(studies), frame:(name,t)=>studies[name](t) };
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.websiteMotionStudies=api;
