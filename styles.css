@@ -28,7 +28,7 @@ a:hover { text-decoration: underline; }
 a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
 ::selection { background: var(--ink); color: var(--paper); }
 
-body .content.water-light {
+body .content.shared-horizon {
   max-width: 1440px;
   margin-inline: auto;
   min-height: calc(100svh - 96px);
@@ -71,13 +71,13 @@ body .content.water-light {
 .ambient-art { pointer-events: none; }
 .ambient-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
 /* Let the wider water plane dissolve at the edges, clear of the timeline. */
-.water-light .ambient-art svg {
+.shared-horizon .ambient-art svg {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
 }
 .contours { fill: none; stroke: var(--line); }
-.water-light .contours path:first-child { fill: var(--sun); stroke: none; }
-.water-light .contours path:nth-child(n+2):nth-child(-n+24) { stroke: var(--paper); stroke-width: 1.6; }
+.shared-horizon .contours path:first-child { fill: var(--sun); stroke: none; }
+.shared-horizon .contours path:nth-child(n+2):nth-child(-n+24) { stroke: var(--paper); stroke-width: 1.6; }
 
 .content .site-footer { padding-top: 22px; border-top: 1px solid var(--rule); }
 .links {
@@ -91,10 +91,34 @@ body .content.water-light {
 .links__item:first-child { margin-right: auto; }
 .contact-prompt { margin-right: 16px; font: 700 25px/1.2 'Cormorant Garamond', serif; }
 
+/* Open the two-column illustration into a shared desktop backdrop. */
+@media (min-width: 900px) and (min-height: 501px) {
+  .content.shared-horizon .introduction:has(.ambient-art) {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shared-horizon .intro-copy { max-width: 650px; }
+  .shared-horizon .bio { font-size: clamp(64px, 7.2vw, 112px); }
+  .content.shared-horizon .ambient-art {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -2vw;
+    width: min(70vw, 100svh, 1000px);
+    height: min(70vw, 100svh, 1000px);
+    max-height: none;
+    transform: translateY(-50%);
+    opacity: .65;
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 75%, transparent);
+    mask-image: linear-gradient(transparent, #000 18%, #000 75%, transparent);
+  }
+}
+
 @media (max-width: 899px) {
   body { padding-inline: 7vw 18vw; }
   .bio { font-size: clamp(50px, 8.2vw, 76px); }
-  body .water-light .ambient-art {
+  body .shared-horizon .ambient-art {
     right: -24vw;
     width: min(110vw, 780px);
     height: min(110vw, 780px);
@@ -115,9 +139,9 @@ body .content.water-light {
   .contact-prompt { display: block; margin-bottom: 6px; }
 }
 @media (max-height: 700px) {
-  body .content.water-light { min-height: 0; }
+  body .content.shared-horizon { min-height: 0; }
 }
 @media (max-height: 500px) and (min-aspect-ratio: 4/3) {
-  body .water-light .ambient-art { position: relative; right: auto; width: 100%; height: 100%; transform: none; opacity: 1; }
+  body .shared-horizon .ambient-art { position: relative; right: auto; width: 100%; height: 100%; transform: none; opacity: 1; }
   .intro-note { max-width: 45ch; }
 }
